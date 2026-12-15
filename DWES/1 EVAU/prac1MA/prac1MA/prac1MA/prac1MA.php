@@ -88,7 +88,7 @@
         {
             for ($columna = 0; $columna < $columnas; $columna++)
             {
-                $esBorde = $fila === 0 || $fila === $filas - 1n
+                $esBorde = $fila === 0 || $fila === $filas - 1
                         || $columna === 0 || $columna === $columas - 1;
                 if ($esBorde)
                 {
