@@ -13,12 +13,12 @@
         {
             $contP[$p] = strlen($p);
         }
+        
+        $longest = $palabras[0];
+        $palMax = strlen($longest);
 
-        $longest = "";
-        $palMax = 0;
-
-        $shortest = "";
-        $palMin = 10; // Para que si hay una palabra mas corta se añada
+        $shortest = $palabras[0];
+        $palMin = strlen($shortest);
         $suma = 0;
 
         foreach ($contP as $p => $tamaño)
@@ -28,10 +28,10 @@
                 $palMax = $tamaño;
                 $longest = $p;
             }
-            else if ($palMin > $tamaño)
+            if ($palMin > $tamaño)
             {
                 $palMin = $tamaño;
-                $shortes = $p;
+                $shortest = $p;
             }
             $suma += $tamaño;
         }
@@ -43,8 +43,8 @@
         $resul = [
             "total" => $total,
             "longest" => $longest,
-            "shortest" => $shortes,
-            "char" => $char, // CUENTA LOS ESPACIOS
+            "shortest" => $shortest,
+            "char" => $char, 
             "avg" => number_format($avg, 2)
         ];
 
